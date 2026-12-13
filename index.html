@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Undetected.gg • Store</title>
+<meta name="description" content="Undetected.gg store - cheats and scripts for Roblox and more. Join the Discord to buy." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%230b0c10' stroke='%2322d3ee' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%238b5cf6'/%3E%3C/svg%3E" />
+<style>
+:root{
+  --bg:#0b0c10; --panel:#13151d; --panel-2:#191c26; --line:#232735;
+  --text:#e8eaf2; --muted:#8b90a3;
+  --cyan:#22d3ee; --violet:#8b5cf6; --green:#22c55e; --gold:#f5c542; --pink:#ec4899; --red:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(139,92,246,.18), transparent 60%),
+    radial-gradient(700px 400px at 0% 0%, rgba(34,211,238,.12), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ── header ─────────────────────────────── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px clamp(16px,4vw,48px);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,12,16,.75);backdrop-filter:blur(12px);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px}
+.brand .mark{
+  width:30px;height:30px;border-radius:50%;display:inline-block;
+  border:3px solid var(--cyan);position:relative;background:#0b0c10;
+}
+.brand .mark::after{
+  content:"";position:absolute;inset:8px;border-radius:50%;background:var(--violet);
+}
+.brand .dot{color:var(--cyan)}
+
+/* ── buttons ────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;
+  border:1px solid transparent;cursor:pointer;transition:.18s ease;white-space:nowrap;
+}
+.btn.discord{background:#5865F2;color:#fff;box-shadow:0 8px 24px rgba(88,101,242,.35)}
+.btn.discord:hover{transform:translateY(-1px);background:#6b76ff}
+.btn.big{padding:14px 26px;font-size:16px;border-radius:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn.buy{
+  width:100%;margin-top:14px;background:linear-gradient(135deg,rgba(88,101,242,.18),rgba(139,92,246,.18));
+  border:1px solid rgba(88,101,242,.55);color:#cdd3ff;
+}
+.btn.buy:hover{background:linear-gradient(135deg,rgba(88,101,242,.35),rgba(139,92,246,.35));color:#fff}
+.btn.danger{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.5);color:#ffb4b4}
+
+/* ── hero ───────────────────────────────── */
+.hero{
+  padding:clamp(48px,9vw,110px) clamp(16px,4vw,48px) clamp(32px,5vw,56px);
+  max-width:1100px;margin:0 auto;text-align:center;
+}
+.hero h1{
+  font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 0 16px;font-weight:900;letter-spacing:-1px;
+}
+.hero h1 .grad{
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:clamp(15px,2vw,19px);margin:0 auto 28px;max-width:640px}
+
+/* ── toolbar ────────────────────────────── */
+main{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 80px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:8px 0 24px}
+.search{
+  flex:1 1 240px;max-width:360px;padding:11px 16px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:14px;outline:none;
+}
+.search:focus{border-color:var(--cyan)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:.15s;
+}
+.chip:hover{color:var(--text);border-color:#333b52}
+.chip.active{background:rgba(34,211,238,.12);border-color:var(--cyan);color:var(--cyan)}
+
+/* ── grid / cards ──────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;transition:.2s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:#39415c;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.thumb{
+  aspect-ratio:16/9;background:linear-gradient(135deg,#1b1e2b,#10121a) center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;color:#39415c;font-size:34px;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:18px;display:flex;flex-direction:column;flex:1}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;flex:1}
+.badge{
+  font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:5px 9px;border-radius:999px;
+  border:1px solid;white-space:nowrap;
+}
+.t-free{color:var(--green);border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.1)}
+.t-premium{color:var(--cyan);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}
+.t-premiumplus{color:var(--violet);border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.12)}
+.t-lifetime{color:var(--gold);border-color:rgba(245,197,66,.5);background:rgba(245,197,66,.1)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.price{margin-top:14px;font-size:17px;font-weight:900;letter-spacing:.3px;color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+
+/* ── footer ────────────────────────────── */
+footer{
+  border-top:1px solid var(--line);padding:26px clamp(16px,4vw,48px);
+  color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+}
+
+/* ── admin ─────────────────────────────── */
+.admin{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:50;
+  background:#0e1017;border-left:1px solid var(--line);padding:22px;overflow-y:auto;
+  box-shadow:-30px 0 60px rgba(0,0,0,.5);
+}
+.admin.hidden{display:none}
+.admin h2{margin:0 0 6px;font-size:18px}
+.admin .hint{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0 0 16px}
+.admin form{display:flex;flex-direction:column;gap:10px}
+.admin input[type=text],.admin textarea,.admin select,.admin input[type=file]{
+  width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font-size:13.5px;font-family:inherit;outline:none;
+}
+.admin input:focus,.admin textarea:focus,.admin select:focus{border-color:var(--cyan)}
+.admin textarea{min-height:80px;resize:vertical}
+.admin .form-actions{display:flex;gap:8px}
+.admin .form-actions .btn{flex:1}
+.admin hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.admin-actions{display:flex;flex-direction:column;gap:8px}
+.admin-list{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
+.admin-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;
+}
+.admin-list .mini{display:flex;gap:6px}
+.mini button{
+  font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;
+}
+.mini button:hover{color:var(--text);border-color:#39415c}
+.preview{margin-top:4px;border-radius:10px;overflow:hidden;border:1px solid var(--line);max-height:140px}
+.preview img{display:block;width:100%;height:140px;object-fit:cover}
+.admin-fab{
+  position:fixed;bottom:18px;right:18px;z-index:40;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel-2);color:var(--muted);font-size:18px;cursor:pointer;
+}
+.admin-fab:hover{color:var(--cyan);border-color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="brand"><span class="mark"></span> Undetected<span class="dot">.gg</span></div>
+  <a class="btn discord" href="https://discord.gg/sWgtZnqup" target="_blank" rel="noopener">💬 Join Discord</a>
+</header>
+
+<section class="hero">
+  <h1>Cheats &amp; scripts.<br><span class="grad">Undetected.</span></h1>
+  <p>Roblox first, everything else too. Free drops and premium builds - keys are handled in the Discord.</p>
+  <a class="btn discord big" href="https://discord.gg/sWgtZnqup" target="_blank" rel="noopener">💬 Join the Discord to buy</a>
+</section>
+
+<main>
+  <div class="toolbar">
+    <input id="search" class="search" type="text" placeholder="Search products..." />
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <span>© Undetected.gg - all cheats, all games.</span>
+  <a href="https://discord.gg/sWgtZnqup" target="_blank" rel="noopener">discord.gg/sWgtZnqup</a>
+</footer>
+
+<button class="admin-fab hidden" id="adminFab" title="Admin panel">⚙</button>
+
+<aside class="admin hidden" id="adminPanel">
+  <h2>🛠 Admin</h2>
+  <p class="hint">
+    Local editor: changes are saved in <b>this browser only</b>. When you're done, hit
+    <b>Export products.json</b> and upload it next to <code>index.html</code> on GitHub to publish for everyone.
+  </p>
+
+  <form id="productForm">
+    <input id="pTitle" type="text" placeholder="Title (e.g. Undetected Premium)" required />
+    <textarea id="pDesc" placeholder="Description"></textarea>
+    <select id="pTier">
+      <option value="free">🆓 Free</option>
+      <option value="premium">💎 Premium</option>
+      <option value="premiumplus">🌟 Premium+</option>
+      <option value="lifetime">♾️ Lifetime</option>
+    </select>
+    <input id="pPrice" type="text" placeholder="Price (e.g. $5 one-time, Free)" />
+    <input id="pTags" type="text" placeholder="tags, comma, separated" />
+    <input id="pImage" type="file" accept="image/*" />
+    <div class="preview hidden" id="pPreviewWrap"><img id="pPreview" alt="preview" /></div>
+    <div class="form-actions">
+      <button class="btn" type="submit" id="saveBtn">Save product</button>
+      <button class="btn ghost hidden" type="button" id="cancelEdit">Cancel</button>
+      <button class="btn danger hidden" type="button" id="deleteBtn">Delete</button>
+    </div>
+  </form>
+
+  <hr />
+  <div class="admin-actions">
+    <button class="btn ghost" id="exportBtn">⬇️ Export products.json</button>
+    <label class="btn ghost" style="text-align:center">⬆️ Import products.json
+      <input id="importFile" type="file" accept="application/json" hidden />
+    </label>
+    <button class="btn danger" id="resetBtn">🗑 Reset local changes</button>
+  </div>
+  <ul class="admin-list" id="adminList"></ul>
+</aside>
+
+<script>
+const DISCORD_INVITE = "https://discord.gg/sWgtZnqup";
+const STORAGE_KEY = "ud_products";
+
+const TIERS = {
+  free:        { label: "FREE",     cls: "t-free" },
+  premium:     { label: "PREMIUM",  cls: "t-premium" },
+  premiumplus: { label: "PREMIUM+", cls: "t-premiumplus" },
+  lifetime:    { label: "LIFETIME", cls: "t-lifetime" },
+};
+
+const DEFAULT_PRODUCTS = [
+  { id: 1, title: "Undetected Hub - Free", desc: "The free entry hub: public scripts, basic configs and community support. Key required.", tier: "free", price: "Free", tags: ["roblox", "hub"], image: "" },
+  { id: 2, title: "Undetected Premium", desc: "Private cheats, early-access features, premium updates and standard support.", tier: "premium", price: "$5 one-time", tags: ["roblox"], image: "" },
+  { id: 3, title: "Undetected Premium+", desc: "Everything in Premium plus exclusive cheats, priority support and beta access.", tier: "premiumplus", price: "$10 one-time", tags: ["roblox", "beta"], image: "" },
+  { id: 4, title: "Undetected Lifetime", desc: "Everything in Premium+ forever, permanent updates for covered products.", tier: "lifetime", price: "$20 one-time", tags: ["roblox", "forever"], image: "" },
+];
+
+let products = [];
+let filterTier = "all";
+let query = "";
+let editingId = null;
+let pendingImage = null;
+
+/* ── data ─────────────────────────────── */
+async function loadProducts() {
+  const local = localStorage.getItem(STORAGE_KEY);
+  if (local) { try { return JSON.parse(local); } catch (e) {} }
+  try {
+    const res = await fetch("products.json", { cache: "no-store" });
+    if (res.ok) return await res.json();
+  } catch (e) { /* file:// or missing - fall back */ }
+  return DEFAULT_PRODUCTS.slice();
+}
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+}
+
+/* ── rendering ────────────────────────── */
+function esc(value) {
+  return String(value == null ? "" : value)
+    .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+function tierMeta(tier) { return TIERS[tier] || TIERS.free; }
+
+function renderFilters() {
+  const used = ["all", ...new Set(products.map(p => p.tier))];
+  document.getElementById("filters").innerHTML = used.map(t => `
+    <button class="chip ${filterTier === t ? "active" : ""}" data-tier="${t}">
+      ${t === "all" ? "All" : tierMeta(t).label}
+    </button>`).join("");
+}
+
+function renderGrid() {
+  const grid = document.getElementById("grid");
+  const list = products.filter(p => {
+    const matchTier = filterTier === "all" || p.tier === filterTier;
+    const haystack = (p.title + " " + p.desc + " " + (p.tags || []).join(" ")).toLowerCase();
+    return matchTier && haystack.includes(query.toLowerCase());
+  });
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">No products found.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const meta = tierMeta(p.tier);
+    const thumb = p.image
+      ? `<div class="thumb"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" /></div>`
+      : `<div class="thumb">◉</div>`;
+    const tags = (p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+    return `
+      <article class="card">
+        ${thumb}
+        <div class="body">
+          <div class="row">
+            <h3>${esc(p.title)}</h3>
+            <span class="badge ${meta.cls}">${meta.label}</span>
+          </div>
+          <p>${esc(p.desc)}</p>
+          <div class="tags">${tags}</div>
+          ${p.price ? `<div class="price">💰 ${esc(p.price)}</div>` : ""}
+          <a class="btn buy" href="${DISCORD_INVITE}" target="_blank" rel="noopener">💬 Join the Discord to buy</a>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function render() {
+  renderFilters();
+  renderGrid();
+  renderAdminList();
+}
+
+/* ── admin ────────────────────────────── */
+function isAdmin() { return location.hash.toLowerCase().includes("admin"); }
+
+function renderAdminList() {
+  const list = document.getElementById("adminList");
+  if (!list) return;
+  list.innerHTML = products.map(p => `
+    <li>
+      <span>${esc(p.title)} <small style="color:var(--muted)">(${tierMeta(p.tier).label}${p.price ? " · " + esc(p.price) : ""})</small></span>
+      <span class="mini">
+        <button data-edit="${p.id}">edit</button>
+        <button data-del="${p.id}">del</button>
+      </span>
+    </li>`).join("");
+}
+
+function resetForm() {
+  editingId = null;
+  pendingImage = null;
+  document.getElementById("productForm").reset();
+  document.getElementById("pPreviewWrap").classList.add("hidden");
+  document.getElementById("saveBtn").textContent = "Save product";
+  document.getElementById("cancelEdit").classList.add("hidden");
+  document.getElementById("deleteBtn").classList.add("hidden");
+}
+
+function toggleAdmin() {
+  const panel = document.getElementById("adminPanel");
+  const fab = document.getElementById("adminFab");
+  panel.classList.toggle("hidden");
+  fab.classList.toggle("hidden");
+  if (!panel.classList.contains("hidden")) renderAdminList();
+}
+
+/* ── wiring ──────────────────────────── */
+document.addEventListener("click", (event) => {
+  const chip = event.target.closest(".chip");
+  if (chip) { filterTier = chip.dataset.tier; renderFilters(); renderGrid(); }
+
+  const editBtn = event.target.closest("[data-edit]");
+  if (editBtn) {
+    const p = products.find(x => x.id === Number(editBtn.dataset.edit));
+    if (p) {
+      editingId = p.id;
+      pendingImage = p.image || null;
+      document.getElementById("pTitle").value = p.title;
+      document.getElementById("pDesc").value = p.desc;
+      document.getElementById("pTier").value = p.tier;
+      document.getElementById("pTags").value = (p.tags || []).join(", ");
+      document.getElementById("pPrice").value = p.price || "";
+      document.getElementById("saveBtn").textContent = "Update product";
+      document.getElementById("cancelEdit").classList.remove("hidden");
+      document.getElementById("deleteBtn").classList.remove("hidden");
+      if (p.image) {
+        document.getElementById("pPreview").src = p.image;
+        document.getElementById("pPreviewWrap").classList.remove("hidden");
+      }
+    }
+  }
+
+  const delBtn = event.target.closest("[data-del]");
+  if (delBtn) {
+    const target = products.find(x => x.id === Number(delBtn.dataset.del));
+    if (!target || !confirm(`Delete "${target.title}"?`)) return;
+    products = products.filter(x => x.id !== target.id);
+    persist(); render();
+  }
+});
+
+document.getElementById("search").addEventListener("input", (e) => {
+  query = e.target.value;
+  renderGrid();
+});
+
+document.getElementById("pImage").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingImage = reader.result;
+    document.getElementById("pPreview").src = pendingImage;
+    document.getElementById("pPreviewWrap").classList.remove("hidden");
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("productForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("pTitle").value.trim();
+  if (!title) return;
+  const data = {
+    title,
+    desc: document.getElementById("pDesc").value.trim(),
+    tier: document.getElementById("pTier").value,
+    price: document.getElementById("pPrice").value.trim(),
+    tags: document.getElementById("pTags").value.split(",").map(t => t.trim()).filter(Boolean),
+    image: pendingImage || "",
+  };
+  if (editingId != null) {
+    const p = products.find(x => x.id === editingId);
+    if (p) Object.assign(p, data);
+  } else {
+    products.unshift({ id: Date.now(), ...data });
+  }
+  persist(); resetForm(); render();
+});
+
+document.getElementById("cancelEdit").addEventListener("click", resetForm);
+
+document.getElementById("deleteBtn").addEventListener("click", () => {
+  if (editingId == null) return;
+  const p = products.find(x => x.id === editingId);
+  if (!p || !confirm(`Delete "${p.title}"?`)) return;
+  products = products.filter(x => x.id !== editingId);
+  persist(); resetForm(); render();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "products.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById("importFile").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (Array.isArray(data)) { products = data; persist(); render(); }
+    } catch (err) { alert("Invalid products.json"); }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  loadProducts().then(data => { products = data; render(); });
+});
+
+document.getElementById("adminFab").addEventListener("click", toggleAdmin);
+
+window.addEventListener("hashchange", () => {
+  if (isAdmin()) toggleAdmin();
+});
+
+/* ── boot ────────────────────────────── */
+loadProducts().then(data => {
+  products = data;
+  render();
+  if (isAdmin()) toggleAdmin();
+});
+</script>
+</body>
+</html>
